@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas, Jocas!</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #174d37, #061b16 75%);
+    color: white;
+}
+
+.lights {
+    position: fixed;
+    top: 15px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    z-index: 2;
+}
+
+.light {
+    width: 12px;
+    height: 18px;
+    border-radius: 50%;
+    animation: blink 1s infinite alternate;
+}
+
+.light:nth-child(1), .light:nth-child(4) {
+    background: #ff3333;
+    box-shadow: 0 0 15px #ff3333;
+}
+
+.light:nth-child(2), .light:nth-child(5) {
+    background: #ffe066;
+    box-shadow: 0 0 15px #ffe066;
+    animation-delay: .4s;
+}
+
+.light:nth-child(3), .light:nth-child(6) {
+    background: #39ff88;
+    box-shadow: 0 0 15px #39ff88;
+    animation-delay: .7s;
+}
+
+@keyframes blink {
+    from { opacity: .3; }
+    to { opacity: 1; }
+}
+
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    animation: fall linear infinite;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+.card {
+    position: relative;
+    z-index: 3;
+    width: 90%;
+    max-width: 390px;
+    padding: 35px 25px;
+    text-align: center;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,215,120,.5);
+    border-radius: 22px;
+    box-shadow: 0 0 35px rgba(0,0,0,.4);
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    color: #ffe6a3;
+    font-size: 30px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 12px #d9a441;
+}
+
+.subtitle {
+    color: #d8e8dc;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.tree {
+    font-size: 75px;
+    margin: 15px 0;
+    filter: drop-shadow(0 0 12px #4cff91);
+}
+
+.message {
+    line-height: 1.7;
+    font-size: 16px;
+    color: #fff5df;
+    margin: 20px 0;
+}
+
+.name {
+    color: #ffd66b;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.gift {
+    font-size: 45px;
+    margin: 15px 0;
+    cursor: pointer;
+    transition: transform .3s;
+}
+
+.gift:active {
+    transform: scale(1.3) rotate(10deg);
+}
+
+.footer {
+    margin-top: 20px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #d6c28a;
+}
+</style>
+</head>
+
+<body>
+
+<div class="lights">
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+</div>
+
+<div class="card">
+
+    <h1>Merry Christmas!</h1>
+
+    <p class="subtitle">From Wisly to Jocas</p>
+
+    <div class="tree">🎄</div>
+
+    <p class="message">
+        Watzup, tol! Merry Christmas! 🎄
+        <br>
+        Enjoy the holidays, ingat palagi,
+        at sana ma-enjoy mo regalo ko HAHAHA! 🤝
+    </p>
+
+    <div class="gift" onclick="this.innerHTML='🎁'">🎁</div>
+
+    <p class="name">— Wisly</p>
+
+    <div class="footer">CHRISTMAS 2026</div>
+
+</div>
+
+<script>
+for (let i = 0; i < 45; i++) {
+    let snow = document.createElement("div");
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (Math.random() * 12 + 8) + "px";
+    snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    snow.style.animationDelay = Math.random() * 5 + "s";
+    document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
